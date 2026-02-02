@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel Administrativo - Colaboradores</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        padding: 16px;
+        background: url("planoF.jpg") center/cover no-repeat fixed;
+        position: relative;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.55);
+        backdrop-filter: blur(2px);
+        z-index: -2;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: url("LOGO_URL_AQUI") center/420px auto no-repeat;
+        opacity: 0.08;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .container {
+        max-width: 1700px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 18px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.95) 0%,
+          rgba(118, 75, 162, 0.95) 100%
+        );
+        color: white;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-logo {
+        width: 54px;
+        height: 54px;
+        border-radius: 12px;
+        object-fit: contain;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 6px;
+      }
+      .brand-text h1 {
+        font-size: 1.45em;
+      }
+      .brand-text p {
+        opacity: 0.92;
+        margin-top: 6px;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .user-info {
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .user-info i {
+        opacity: 0.95;
+      }
+
+      .btn {
+        padding: 10px 14px;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.95em;
+        font-weight: 900;
+        cursor: pointer;
+        transition: 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .btn-primary {
+        background: #667eea;
+        color: white;
+      }
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(102, 126, 234, 0.4);
+      }
+      .btn-danger {
+        background: #dc3545;
+        color: white;
+      }
+      .btn-danger:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(220, 53, 69, 0.4);
+      }
+      .btn-success {
+        background: #28a745;
+        color: white;
+      }
+      .btn-success:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(40, 167, 69, 0.4);
+      }
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+      .btn-secondary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(108, 117, 125, 0.4);
+      }
+      .btn-warning {
+        background: #ffc107;
+        color: #212529;
+      }
+      .btn-warning:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(255, 193, 7, 0.4);
+      }
+
+      .content {
+        padding: 16px 16px 22px 16px;
+      }
+
+      .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .dashboard-card {
+        background: white;
+        border: 2px solid #ececec;
+        border-radius: 16px;
+        padding: 16px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      }
+      .dashboard-card h3 {
+        font-size: 2em;
+        color: #667eea;
+        margin-bottom: 8px;
+      }
+      .dashboard-card p {
+        color: #666;
+        font-weight: 600;
+      }
+
+      .filters {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .filter-input {
+        padding: 8px 12px;
+        border: 2px solid #e7e9ff;
+        border-radius: 8px;
+        font-size: 0.9em;
+        width: 200px;
+      }
+
+      .filter-select {
+        padding: 8px 12px;
+        border: 2px solid #e7e9ff;
+        border-radius: 8px;
+        font-size: 0.9em;
+        background: white;
+      }
+
+      .table-container {
+        background: white;
+        border: 2px solid #ececec;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      }
+
+      .table-header {
+        background: #f6f7ff;
+        border-bottom: 2px solid #e7e9ff;
+        padding: 14px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .table-header h2 {
+        font-size: 1.3em;
+        color: #2f2f2f;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      th {
+        background: #f8f9fa;
+        font-weight: 900;
+        color: #333;
+      }
+      tr:hover {
+        background: #f8f9fa;
+      }
+
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.8em;
+        font-weight: 600;
+      }
+      .status-ativo {
+        background: #d4edda;
+        color: #155724;
+      }
+      .status-ausente {
+        background: #fff3cd;
+        color: #856404;
+      }
+      .status-atestado {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      .status-ferias {
+        background: #cce5ff;
+        color: #004085;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        padding: 20px;
+      }
+      .modal-content {
+        background: white;
+        border-radius: 16px;
+        max-width: 600px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        margin: 0 auto;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      }
+      .modal-header {
+        padding: 20px;
+        border-bottom: 2px solid #ececec;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .modal-body {
+        padding: 20px;
+      }
+      .modal-footer {
+        padding: 20px;
+        border-top: 2px solid #ececec;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: #333;
+      }
+      .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #e7e9ff;
+        border-radius: 8px;
+        font-size: 0.9em;
+      }
+      .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .photo-upload {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .photo-preview {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #667eea;
+        background: #f8f9fa;
+      }
+
+      .ausencias-list {
+        margin-top: 16px;
+      }
+      .ausencia-item {
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .ausencia-info {
+        flex: 1;
+      }
+      .ausencia-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .plantao-modal .modal-content {
+        max-width: 500px;
+      }
+      .plantao-card {
+        background: white;
+        border: 2px solid #ececec;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .plantao-card h3 {
+        color: #667eea;
+        margin-bottom: 8px;
+      }
+      .plantao-card p {
+        color: #666;
+        font-size: 0.9em;
+        margin-bottom: 12px;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 55px 20px;
+        color: #667eea;
+        font-size: 1.1em;
+      }
+      .loading i {
+        font-size: 2.4em;
+        display: block;
+        margin-bottom: 14px;
+      }
+
+      .login-container {
+        max-width: 400px;
+        margin: 100px auto;
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      }
+      .login-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .fade {
+        animation: fadeIn 0.35s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0.25;
+          transform: translateY(3px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 12px;
+        }
+        .content {
+          padding: 14px;
+        }
+        .dashboard {
+          grid-template-columns: 1fr;
+        }
+        .filters {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .filter-input,
+        .filter-select {
+          width: 100%;
+        }
+        .table-container {
+          overflow-x: auto;
+        }
+        table {
+          min-width: 600px;
+        }
+        .modal {
+          padding: 10px;
+        }
+        .modal-content {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+      <h2><i class="fas fa-lock"></i> Login Administrativo</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Senha:</label>
+          <input type="password" id="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%">
+          <i class="fas fa-sign-in-alt"></i> Entrar
+        </button>
+      </form>
+      <div
+        id="loginError"
+        style="color: red; margin-top: 10px; display: none"
+      ></div>
+    </div>
+
+    <!-- Main Admin Panel -->
+    <div id="adminPanel" style="display: none">
+      <div class="container">
+        <div class="header">
+          <div class="header-left">
+            <div class="brand">
+              <img
+                class="brand-logo"
+                src="log.png"
+                alt="Logo"
+                onerror="this.style.display = 'none'"
+              />
+              <div class="brand-text">
+                <h1>Painel Administrativo</h1>
+                <p>Gerenciamento de colaboradores</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <div class="user-info">
+              <i class="fas fa-user-shield"></i>
+              <span id="userEmail">admin@empresa.com</span>
+            </div>
+            <button class="btn btn-secondary" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- Dashboard -->
+          <div class="dashboard">
+            <div class="dashboard-card">
+              <h3 id="totalColaboradores">0</h3>
+              <p>Total de Colaboradores</p>
+            </div>
+            <div class="dashboard-card">
+              <h3 id="colaboradoresAtivos">0</h3>
+              <p>Colaboradores Ativos</p>
+            </div>
+            <div class="dashboard-card">
+              <h3 id="colaboradoresAusentes">0</h3>
+              <p>Colaboradores Ausentes</p>
+            </div>
+            <div class="dashboard-card">
+              <h3 id="setoresUnicos">0</h3>
+              <p>Setores Únicos</p>
+            </div>
+          </div>
+
+          <!-- Filters and Actions -->
+          <div class="filters">
+            <div class="filter-group">
+              <i class="fas fa-search"></i>
+              <input
+                type="text"
+                id="filtroNome"
+                class="filter-input"
+                placeholder="Buscar por nome..."
+              />
+            </div>
+            <div class="filter-group">
+              <i class="fas fa-building"></i>
+              <select id="filtroSetor" class="filter-select">
+                <option value="">Todos os setores</option>
+                <option value="Segurança">Segurança</option>
+                <option value="Financeiro">Financeiro</option>
+                <option value="ALC">ALC</option>
+                <option value="Tecnologia">Tecnologia</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="Áreas Verdes">Áreas Verdes</option>
+                <option value="Setor Técnico">Setor Técnico</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <i class="fas fa-user-tie"></i>
+              <select id="filtroStatus" class="filter-select">
+                <option value="">Todos os status</option>
+                <option value="ativo">Ativo</option>
+                <option value="ausente">Ausente</option>
+                <option value="atestado">Atestado</option>
+                <option value="ferias">Férias</option>
+              </select>
+            </div>
+            <button class="btn btn-success" onclick="abrirModalAdicionar()">
+              <i class="fas fa-plus"></i> Adicionar Colaborador
+            </button>
+          </div>
+
+          <!-- Table -->
+          <div id="status" class="loading">
+            <i class="fas fa-circle-notch fa-spin"></i>
+            Carregando colaboradores...
+          </div>
+
+          <div
+            class="table-container"
+            id="tableContainer"
+            style="display: none"
+          >
+            <div class="table-header">
+              <h2><i class="fas fa-users"></i> Colaboradores</h2>
+            </div>
+            <table id="colaboradoresTable">
+              <thead>
+                <tr>
+                  <th>Foto</th>
+                  <th>Nome</th>
+                  <th>Setor</th>
+                  <th>Função</th>
+                  <th>Status</th>
+                  <th>Aniversário</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="colaboradoresBody">
+                <!-- Dados serão inseridos aqui -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para Adicionar/Editar -->
+    <div id="modalColaborador" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Adicionar Colaborador</h2>
+          <button class="btn btn-secondary" onclick="fecharModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form id="colaboradorForm">
+          <div class="modal-body">
+            <div class="photo-upload">
+              <img
+                id="photoPreview"
+                class="photo-preview"
+                src="https://via.placeholder.com/300?text=Sem+Foto"
+                alt="Preview"
+              />
+              <div>
+                <input
+                  type="file"
+                  id="photoInput"
+                  accept="image/*"
+                  style="display: none"
+                />
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  onclick="document.getElementById('photoInput').click()"
+                >
+                  <i class="fas fa-camera"></i> Escolher Foto
+                </button>
+                <p style="font-size: 0.8em; color: #666; margin-top: 4px">
+                  Opcional - será feito upload automático
+                </p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="nome">Nome Completo *</label>
+              <input type="text" id="nome" class="form-control" required />
+            </div>
+
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+            >
+              <div class="form-group">
+                <label for="setor">Setor *</label>
+                <select id="setor" class="form-control" required>
+                  <option value="">Selecione um setor</option>
+                  <option value="Segurança">Segurança</option>
+                  <option value="Financeiro">Financeiro</option>
+                  <option value="ALC">ALC</option>
+                  <option value="Tecnologia">Tecnologia</option>
+                  <option value="Manutenção">Manutenção</option>
+                  <option value="Áreas Verdes">Áreas Verdes</option>
+                  <option value="Setor Técnico">Setor Técnico</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="funcao">Função *</label>
+                <input type="text" id="funcao" class="form-control" required />
+              </div>
+            </div>
+
+            <!-- ✅ Bloco Plantão (apenas Segurança) -->
+            <div id="plantaoBlock" style="display: none; margin-top: 6px">
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+              >
+                <div class="form-group">
+                  <label for="plantao">Plantão *</label>
+                  <select id="plantao" class="form-control">
+                    <option value="">Selecione</option>
+                    <option value="Alfa">Alfa</option>
+                    <option value="Bravo">Bravo</option>
+                    <option value="Charlie">Charlie</option>
+                    <option value="Delta">Delta</option>
+                    <option value="5x2">5x2</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="periodo">Período *</label>
+                  <select id="periodo" class="form-control">
+                    <option value="">Selecione</option>
+                    <option value="Diurno">Diurno</option>
+                    <option value="Noturno">Noturno</option>
+                  </select>
+                </div>
+              </div>
+
+              <div
+                style="
+                  margin-top: 10px;
+                  padding: 10px 12px;
+                  border: 2px solid #e7e9ff;
+                  border-radius: 12px;
+                  background: #f6f7ff;
+                  font-weight: 800;
+                  color: #111827;
+                "
+              >
+                Regra padrão: <strong>Alfa/Charlie = Diurno</strong> •
+                <strong>Bravo/Delta = Noturno</strong> •
+                <strong>5x2 = Diurno</strong> (editável)
+              </div>
+            </div>
+
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+            >
+              <div class="form-group">
+                <label for="aniversario">Data de Aniversário *</label>
+                <input
+                  type="date"
+                  id="aniversario"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="cursos">Cursos (separados por vírgula)</label>
+                <input
+                  type="text"
+                  id="cursos"
+                  class="form-control"
+                  placeholder="Curso 1, Curso 2"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Ausências</label>
+              <div id="ausenciasContainer">
+                <!-- Ausências serão adicionadas aqui -->
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="adicionarAusencia()"
+              >
+                <i class="fas fa-plus"></i> Adicionar Ausência
+              </button>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="fecharModal()"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-success">
+              <i class="fas fa-save"></i> Salvar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Plantão (apenas para Segurança) -->
+    <div id="modalPlantao" class="modal plantao-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalPlantaoTitle"><i class="fas fa-clock"></i> Plantão</h2>
+          <button class="btn btn-secondary" onclick="fecharModalPlantao()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="plantaoContent">
+            <!-- Conteúdo do plantão será inserido aqui -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="fecharModalPlantao()">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+      import {
+        getAuth,
+        signInWithEmailAndPassword,
+        signOut,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+      import {
+        getFirestore,
+        collection,
+        onSnapshot,
+        addDoc,
+        updateDoc,
+        deleteDoc,
+        doc,
+      } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+      import {
+        getStorage,
+        ref,
+        uploadBytes,
+        getDownloadURL,
+      } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js";
+
+      // ✅ CONFIGURAÇÃO FIREBASE - ALTERE AQUI AS SUAS CREDENCIAIS
+      const firebaseConfig = {
+        apiKey: "AIzaSyDaDaastWQnbb2rluuftaK0KUa4wkLS6O0",
+        authDomain: "colaboradores-arn.firebaseapp.com",
+        projectId: "colaboradores-arn",
+        storageBucket: "colaboradores-arn.firebasestorage.app",
+        messagingSenderId: "21928151287",
+        appId: "1:21928151287:web:e47c84d410bb72c1c86bf2",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const storage = getStorage(app);
+
+      let colaboradores = [];
+      let colaboradorEditando = null;
+      let photoFile = null;
+
+      // Setores disponíveis
+      const SETORES_DISPONIVEIS = [
+        "Segurança",
+        "Financeiro",
+        "ALC",
+        "Tecnologia",
+        "Manutenção",
+        "Áreas Verdes",
+        "Setor Técnico",
+      ];
+
+      // Função para normalizar texto
+      function normalizeText(s = "") {
+        return s
+          .toString()
+          .normalize("NFD")
+          .replace(/\p{Diacritic}/gu, "")
+          .trim()
+          .toLowerCase();
+      }
+
+      // Função para escapar HTML
+      function escapeHtml(value) {
+        const s = (value ?? "").toString();
+        return s.replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[ch],
+        );
+      }
+
+      // Função para calcular status do colaborador
+      function calcularStatus(colaborador) {
+        const hoje = new Date();
+        const ausencias = colaborador.ausencias || [];
+
+        for (let ausencia of ausencias) {
+          const dataInicio = new Date(ausencia.dataInicio);
+          const dataFim = new Date(ausencia.dataFim);
+
+          if (hoje >= dataInicio && hoje <= dataFim) {
+            return ausencia.tipo;
+          }
+        }
+
+        return "ativo";
+      }
+
+      // Função para atualizar dashboard
+      function atualizarDashboard() {
+        const total = colaboradores.length;
+        const ativos = colaboradores.filter(
+          (c) => calcularStatus(c) === "ativo",
+        ).length;
+        const ausentes = total - ativos;
+        const setores = new Set(colaboradores.map((c) => c.setor)).size;
+
+        document.getElementById("totalColaboradores").textContent = total;
+        document.getElementById("colaboradoresAtivos").textContent = ativos;
+        document.getElementById("colaboradoresAusentes").textContent = ausentes;
+        document.getElementById("setoresUnicos").textContent = setores;
+      }
+
+      // Função para atualizar filtros
+      function atualizarFiltros() {
+        const setorSelect = document.getElementById("filtroSetor");
+        // Já está preenchido no HTML
+      }
+
+      // Função para filtrar colaboradores
+      function filtrarColaboradores() {
+        const filtroNome = normalizeText(
+          document.getElementById("filtroNome").value,
+        );
+        const filtroSetor = document.getElementById("filtroSetor").value;
+        const filtroStatus = document.getElementById("filtroStatus").value;
+
+        const filtrados = colaboradores.filter((colaborador) => {
+          const nomeMatch =
+            !filtroNome || normalizeText(colaborador.nome).includes(filtroNome);
+          const setorMatch = !filtroSetor || colaborador.setor === filtroSetor;
+          const statusMatch =
+            !filtroStatus || calcularStatus(colaborador) === filtroStatus;
+
+          return nomeMatch && setorMatch && statusMatch;
+        });
+
+        renderizarTabela(filtrados);
+      }
+
+      // Função para renderizar tabela
+      function renderizarTabela(colabs) {
+        const tbody = document.getElementById("colaboradoresBody");
+
+        tbody.innerHTML = colabs
+          .map((colaborador) => {
+            const status = calcularStatus(colaborador);
+            const statusClass = `status-${status}`;
+            const statusText = status.charAt(0).toUpperCase() + status.slice(1);
+            const foto =
+              colaborador.foto ||
+              "https://via.placeholder.com/300?text=Sem+Foto";
+            const aniversario = colaborador.aniversario
+              ? new Date(colaborador.aniversario).toLocaleDateString("pt-BR")
+              : "";
+
+            let acoesHtml = `
+            <button class="btn btn-primary" onclick="editarColaborador('${colaborador.id}')">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-danger" onclick="deletarColaborador('${colaborador.id}')">
+              <i class="fas fa-trash"></i>
+            </button>
+          `;
+
+            // Adicionar botão Plantão se for do setor Segurança
+            if (colaborador.setor === "Segurança") {
+              acoesHtml += `
+              <button class="btn btn-warning" onclick="abrirPlantao('${colaborador.id}')">
+                <i class="fas fa-clock"></i>
+              </button>
+            `;
+            }
+
+            return `
+            <tr>
+              <td><img src="${escapeHtml(foto)}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;" alt="Foto"></td>
+              <td>${escapeHtml(colaborador.nome)}</td>
+              <td>${escapeHtml(colaborador.setor)}</td>
+              <td>${escapeHtml(colaborador.funcao)}</td>
+              <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+              <td>${aniversario}</td>
+              <td class="actions">${acoesHtml}</td>
+            </tr>
+          `;
+          })
+          .join("");
+      }
+
+      // Função para abrir modal de adicionar
+      function abrirModalAdicionar() {
+        colaboradorEditando = null;
+        document.getElementById("modalTitle").textContent =
+          "Adicionar Colaborador";
+        document.getElementById("colaboradorForm").reset();
+        document.getElementById("photoPreview").src =
+          "https://via.placeholder.com/300?text=Sem+Foto";
+        document.getElementById("ausenciasContainer").innerHTML = "";
+        photoFile = null;
+        updatePlantaoVisibility();
+        document.getElementById("modalColaborador").style.display = "block";
+      }
+
+      // Função para editar colaborador
+      function editarColaborador(id) {
+        const colaborador = colaboradores.find((c) => c.id === id);
+        if (!colaborador) return;
+
+        colaboradorEditando = colaborador;
+        document.getElementById("modalTitle").textContent =
+          "Editar Colaborador";
+
+        document.getElementById("nome").value = colaborador.nome || "";
+        document.getElementById("setor").value = colaborador.setor || "";
+        document.getElementById("funcao").value = colaborador.funcao || "";
+        document.getElementById("aniversario").value =
+          colaborador.aniversario || "";
+        document.getElementById("cursos").value = (
+          colaborador.cursos || []
+        ).join(", ");
+        document.getElementById("photoPreview").src =
+          colaborador.foto || "https://via.placeholder.com/300?text=Sem+Foto";
+        document.getElementById("plantao").value = colaborador.plantao || "";
+        document.getElementById("periodo").value = colaborador.periodo || "";
+
+        renderizarAusencias(colaborador.ausencias || []);
+        photoFile = null;
+
+        updatePlantaoVisibility();
+        // se existir plantão salvo, não sobrescreve; se não existir, tenta default
+        applyDefaultPeriodoFromPlantao();
+
+        document.getElementById("modalColaborador").style.display = "block";
+      }
+
+      // Função para deletar colaborador
+      function deletarColaborador(id) {
+        if (!confirm("Tem certeza que deseja deletar este colaborador?"))
+          return;
+
+        try {
+          deleteDoc(doc(db, "colaboradores", id));
+          alert("Colaborador deletado com sucesso!");
+        } catch (error) {
+          console.error("Erro ao deletar:", error);
+          alert("Erro ao deletar colaborador.");
+        }
+      }
+
+      // Função para abrir modal de plantão
+      function abrirPlantao(colaboradorId) {
+        const colaborador = colaboradores.find((c) => c.id === colaboradorId);
+        if (!colaborador || colaborador.setor !== "Segurança") return;
+
+        const plantao = colaborador.plantao || "Não definido";
+        const periodo = colaborador.periodo || "Não definido";
+
+        document.getElementById("modalPlantaoTitle").textContent =
+          `Plantão - ${colaborador.nome}`;
+
+        const content = document.getElementById("plantaoContent");
+        content.innerHTML = `
+          <div class="plantao-card">
+            <h3><i class="fas fa-clock"></i> ${plantao}</h3>
+            <p>Período: ${periodo}</p>
+            <p>Função: ${colaborador.funcao}</p>
+            <button class="btn btn-warning" onclick="gerenciarPlantao('${colaborador.id}', '${plantao}')">
+              <i class="fas fa-cog"></i> Gerenciar Plantão
+            </button>
+          </div>
+        `;
+
+        document.getElementById("modalPlantao").style.display = "block";
+      }
+
+      // Função para fechar modal de plantão
+      function fecharModalPlantao() {
+        document.getElementById("modalPlantao").style.display = "none";
+      }
+
+      // Função para gerenciar plantão
+      function gerenciarPlantao(colaboradorId, plantao) {
+        alert(
+          `Gerenciar plantão ${plantao} do colaborador ${colaboradorId} - Funcionalidade em desenvolvimento`,
+        );
+        // Aqui você pode implementar a lógica para gerenciar os plantões
+      }
+
+      // Função para fechar modal
+      function fecharModal() {
+        document.getElementById("modalColaborador").style.display = "none";
+        document.getElementById("colaboradorForm").reset();
+        colaboradorEditando = null;
+        photoFile = null;
+      }
+
+      // Função para adicionar ausência
+      function adicionarAusencia() {
+        const container = document.getElementById("ausenciasContainer");
+        const ausenciaDiv = document.createElement("div");
+        ausenciaDiv.className = "ausencia-item";
+        ausenciaDiv.innerHTML = `
+          <div class="ausencia-info">
+            <select class="form-control" style="margin-bottom: 8px;" required>
+              <option value="atestado">Atestado</option>
+              <option value="ferias">Férias</option>
+              <option value="folga">Folga</option>
+            </select>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="date" class="form-control" placeholder="Data início" required>
+              <input type="date" class="form-control" placeholder="Data fim" required>
+            </div>
+            <input type="text" class="form-control" style="margin-top: 8px;" placeholder="Descrição (opcional)">
+          </div>
+          <div class="ausencia-actions">
+            <button type="button" class="btn btn-danger" onclick="this.parentElement.parentElement.remove()">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(ausenciaDiv);
+      }
+
+      // Função para renderizar ausências no modal
+      function renderizarAusencias(ausencias) {
+        const container = document.getElementById("ausenciasContainer");
+        container.innerHTML = "";
+
+        ausencias.forEach((ausencia) => {
+          const ausenciaDiv = document.createElement("div");
+          ausenciaDiv.className = "ausencia-item";
+          ausenciaDiv.innerHTML = `
+            <div class="ausencia-info">
+              <select class="form-control" style="margin-bottom: 8px;" required>
+                <option value="atestado" ${ausencia.tipo === "atestado" ? "selected" : ""}>Atestado</option>
+                <option value="ferias" ${ausencia.tipo === "ferias" ? "selected" : ""}>Férias</option>
+                <option value="folga" ${ausencia.tipo === "folga" ? "selected" : ""}>Folga</option>
+              </select>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <input type="date" class="form-control" value="${ausencia.dataInicio}" required>
+                <input type="date" class="form-control" value="${ausencia.dataFim}" required>
+              </div>
+              <input type="text" class="form-control" style="margin-top: 8px;" value="${ausencia.descricao || ""}" placeholder="Descrição (opcional)">
+            </div>
+            <div class="ausencia-actions">
+              <button type="button" class="btn btn-danger" onclick="this.parentElement.parentElement.remove()">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          `;
+          container.appendChild(ausenciaDiv);
+        });
+      }
+
+      // Função para fazer upload da foto
+      async function uploadFoto(file) {
+        if (!file) return null;
+
+        const storageRef = ref(storage, `fotos/${Date.now()}_${file.name}`);
+        const snapshot = await uploadBytes(storageRef, file);
+        return await getDownloadURL(snapshot.ref);
+      }
+
+      // Função para obter padrões de plantão
+      function getPlantaoDefaults(plantao) {
+        if (plantao === "Alfa") return { periodo: "Diurno" };
+        if (plantao === "Charlie") return { periodo: "Diurno" };
+        if (plantao === "Bravo") return { periodo: "Noturno" };
+        if (plantao === "Delta") return { periodo: "Noturno" };
+        if (plantao === "5x2") return { periodo: "Diurno" };
+        return { periodo: "" };
+      }
+
+      // Função para mostrar/esconder bloco plantão
+      function updatePlantaoVisibility() {
+        const setor = (document.getElementById("setor")?.value || "").trim();
+        const block = document.getElementById("plantaoBlock");
+        const plantaoEl = document.getElementById("plantao");
+        const periodoEl = document.getElementById("periodo");
+
+        const isSeguranca = setor === "Segurança";
+
+        block.style.display = isSeguranca ? "block" : "none";
+
+        // ✅ quando NÃO é Segurança, limpa e remove obrigatoriedade
+        if (!isSeguranca) {
+          if (plantaoEl) plantaoEl.value = "";
+          if (periodoEl) periodoEl.value = "";
+          if (plantaoEl) plantaoEl.required = false;
+          if (periodoEl) periodoEl.required = false;
+          return;
+        }
+
+        // ✅ quando é Segurança, torna obrigatório
+        if (plantaoEl) plantaoEl.required = true;
+        if (periodoEl) periodoEl.required = true;
+      }
+
+      // Função para aplicar período padrão baseado no plantão
+      function applyDefaultPeriodoFromPlantao() {
+        const setor = (document.getElementById("setor")?.value || "").trim();
+        if (setor !== "Segurança") return;
+
+        const plantao = document.getElementById("plantao")?.value || "";
+        const periodoEl = document.getElementById("periodo");
+        if (!periodoEl) return;
+
+        const { periodo } = getPlantaoDefaults(plantao);
+
+        // ✅ só auto-preenche se o usuário ainda não escolheu manualmente
+        if (periodo && !periodoEl.value) {
+          periodoEl.value = periodo;
+        }
+      }
+
+      // Event listeners
+      document
+        .getElementById("filtroNome")
+        .addEventListener("input", filtrarColaboradores);
+      document
+        .getElementById("filtroSetor")
+        .addEventListener("change", filtrarColaboradores);
+      document
+        .getElementById("filtroStatus")
+        .addEventListener("change", filtrarColaboradores);
+
+      document.getElementById("setor").addEventListener("change", () => {
+        // sempre que mudar setor, mostra/esconde plantão
+        updatePlantaoVisibility();
+
+        // se virou Segurança, tenta preencher período se já houver plantão selecionado
+        applyDefaultPeriodoFromPlantao();
+      });
+
+      document.getElementById("plantao").addEventListener("change", () => {
+        // quando escolhe plantão, sugere automaticamente período padrão
+        applyDefaultPeriodoFromPlantao();
+      });
+
+      document.getElementById("photoInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          photoFile = file;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            document.getElementById("photoPreview").src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Form submit
+      document
+        .getElementById("colaboradorForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const nome = document.getElementById("nome").value.trim();
+          const setor = document.getElementById("setor").value;
+          const funcao = document.getElementById("funcao").value.trim();
+          const aniversario = document.getElementById("aniversario").value;
+          const cursosText = document.getElementById("cursos").value.trim();
+
+          if (!nome || !setor || !funcao || !aniversario) {
+            alert("Preencha todos os campos obrigatórios!");
+            return;
+          }
+
+          const setorSelecionado = document.getElementById("setor").value;
+          let plantao = "";
+          let periodo = "";
+
+          if (setorSelecionado === "Segurança") {
+            plantao = document.getElementById("plantao").value;
+            periodo = document.getElementById("periodo").value;
+
+            if (!plantao || !periodo) {
+              alert("Para Segurança, selecione Plantão e Período.");
+              return;
+            }
+          }
+
+          try {
+            let fotoUrl = colaboradorEditando?.foto || null;
+
+            if (photoFile) {
+              fotoUrl = await uploadFoto(photoFile);
+            }
+
+            const ausencias = Array.from(
+              document.querySelectorAll(".ausencia-item"),
+            )
+              .map((item) => {
+                const selects = item.querySelectorAll("select");
+                const inputs = item.querySelectorAll("input");
+                return {
+                  tipo: selects[0].value,
+                  dataInicio: inputs[0].value,
+                  dataFim: inputs[1].value,
+                  descricao: inputs[2].value.trim() || null,
+                };
+              })
+              .filter((a) => a.dataInicio && a.dataFim);
+
+            const cursos = cursosText
+              ? cursosText
+                  .split(",")
+                  .map((c) => c.trim())
+                  .filter((c) => c)
+              : [];
+
+            const colaboradorData = {
+              nome,
+              setor,
+              funcao,
+              aniversario,
+              foto: fotoUrl,
+              cursos,
+              ausencias,
+              // ✅ novos campos (só usados quando setor=Segurança)
+              plantao: plantao || null,
+              periodo: periodo || null,
+            };
+
+            if (colaboradorEditando) {
+              await updateDoc(
+                doc(db, "colaboradores", colaboradorEditando.id),
+                colaboradorData,
+              );
+              alert("Colaborador atualizado com sucesso!");
+            } else {
+              await addDoc(collection(db, "colaboradores"), colaboradorData);
+              alert("Colaborador adicionado com sucesso!");
+            }
+
+            fecharModal();
+          } catch (error) {
+            console.error("Erro ao salvar:", error);
+            alert(
+              "Erro ao salvar colaborador. Verifique o console para mais detalhes.",
+            );
+          }
+        });
+
+      // Login form
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("password").value;
+
+          try {
+            await signInWithEmailAndPassword(auth, email, password);
+          } catch (error) {
+            document.getElementById("loginError").textContent =
+              "Email ou senha incorretos.";
+            document.getElementById("loginError").style.display = "block";
+          }
+        });
+
+      // Logout function
+      async function logout() {
+        try {
+          await signOut(auth);
+        } catch (error) {
+          console.error("Erro ao fazer logout:", error);
+        }
+      }
+
+      // Auth state observer
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          document.getElementById("loginScreen").style.display = "none";
+          document.getElementById("adminPanel").style.display = "block";
+          document.getElementById("userEmail").textContent = user.email;
+        } else {
+          document.getElementById("loginScreen").style.display = "block";
+          document.getElementById("adminPanel").style.display = "none";
+          document.getElementById("loginError").style.display = "none";
+        }
+      });
+
+      // Carregar colaboradores
+      onSnapshot(collection(db, "colaboradores"), (snapshot) => {
+        colaboradores = snapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        atualizarDashboard();
+        atualizarFiltros();
+        filtrarColaboradores();
+
+        document.getElementById("status").style.display = "none";
+        document.getElementById("tableContainer").style.display = "block";
+      });
+
+      // Expor funções globais
+      window.abrirModalAdicionar = abrirModalAdicionar;
+      window.editarColaborador = editarColaborador;
+      window.deletarColaborador = deletarColaborador;
+      window.abrirPlantao = abrirPlantao;
+      window.fecharModalPlantao = fecharModalPlantao;
+      window.gerenciarPlantao = gerenciarPlantao;
+      window.fecharModal = fecharModal;
+      window.adicionarAusencia = adicionarAusencia;
+    </script>
+  </body>
+</html>
